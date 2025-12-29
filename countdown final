@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Until We See Each Other 💖</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    text-align: center;
+    background: #fff5f8;
+    color: #333;
+    padding-top: 40px;
+  }
+  h1 {
+    color: #d6336c;
+  }
+  .time {
+    font-size: 1.2em;
+    margin: 10px 0;
+  }
+  .countdown {
+    font-size: 1.5em;
+    margin-top: 25px;
+  }
+</style>
+</head>
+<body>
+
+<h1>💖 Until We See Each Other 💖</h1>
+
+<div class="time" id="jorgeTime"></div>
+<div class="time" id="carliTime"></div>
+
+<div class="countdown" id="countdown"></div>
+
+<p>I miss you Carli 💕</p>
+
+<script>
+  // Target: Jan 4, 2026, 11:00 PM Utah time
+  const target = new Date("2026-01-04T23:00:00-07:00");
+
+  function updateTimes() {
+    const now = new Date();
+
+    const jorge = now.toLocaleString("en-US", {
+      timeZone: "America/Chicago",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    });
+
+    const carli = now.toLocaleString("en-US", {
+      timeZone: "America/Denver",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    });
+
+    document.getElementById("jorgeTime").textContent =
+      `⏰ Jorge’s time (Texas): ${jorge}`;
+
+    document.getElementById("carliTime").textContent =
+      `⏰ Carli’s time (Utah): ${carli}`;
+
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").textContent =
+        "✨ It’s finally time ❤️";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").textContent =
+      `${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+  }
+
+  setInterval(updateTimes, 1000);
+  updateTimes();
+</script>
+
+</body>
+</html>
